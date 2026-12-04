@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgres:14-alpine
+    ports:
+      - 7654:5432
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=dmsdb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d dmsdb"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mailcrab:
+    image: marlonb/mailcrab:latest
+    ports:
+      - 1080:1080   # interface web para ver os e-mails enviados
+
+  backend:
+    build: ./backend
+    ports:
+      - 8080:8080
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/dmsdb?sslmode=disable&useUnicode=true&characterEncoding=UTF-8
+      - SPRING_MAIL_HOST=mailcrab
+      - SPRING_MAIL_PORT=1025
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailcrab:
+        condition: service_started
+
+  # Roda o populate.sql assim que o backend criar as tabelas (ddl-auto=create recria tudo a cada start)
+  populate:
+    image: postgres:14-alpine
+    restart: "no"
+    environment:
+      - PGPASSWORD=postgres
+    volumes:
+      - ./backend/populate.sql:/populate.sql:ro
+    depends_on:
+      - backend
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until [ "$$(psql -h postgres -U postgres -d dmsdb -tAc "select to_regclass('public.people') is not null")" = "t" ]; do
+          echo "aguardando backend criar as tabelas..."; sleep 3
+        done
+        # o setval de course_uc_seq no populate.sql sempre falha (nao existe essa sequencia); e inofensivo
+        psql -h postgres -U postgres -d dmsdb -q -f /populate.sql
+        echo "populate concluido"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - 5173:5173
+    environment:
+      - VITE_ROOT_API=http://localhost:8080
+    depends_on:
+      - backend
+
+volumes:
+  uploads:

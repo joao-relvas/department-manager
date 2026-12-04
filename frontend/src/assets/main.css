@@ -1,0 +1,225 @@
+/* Estilos globais — IBM Plex Sans para tudo, Plex Mono para códigos. */
+
+:root {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --hairline: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(var(--v-theme-primary), 0.2);
+}
+
+.v-application,
+.v-application [class*='text-'] {
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0 !important;
+}
+.v-application .text-h4,
+.v-application .text-h5,
+.v-application .text-h6 {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+.v-table td,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono,
+.v-application .mono,
+code,
+kbd {
+  font-family: var(--font-mono) !important;
+  font-size: 0.86em;
+}
+kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: var(--hairline);
+  border-bottom-width: 2px;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: rgb(var(--v-theme-muted));
+  background: rgb(var(--v-theme-surface));
+}
+
+a {
+  color: rgb(var(--v-theme-primary));
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.v-btn:hover,
+.v-list-item:hover,
+.v-card--link:hover,
+.v-tab:hover {
+  text-decoration: none;
+}
+
+.font-weight-semibold {
+  font-weight: 600 !important;
+}
+
+/* ---- Cartões ---- */
+.v-card {
+  border-color: rgba(var(--v-border-color), var(--v-border-opacity)) !important;
+}
+.v-card-title,
+.card-title {
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+}
+.v-card--link {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.v-card--link:hover {
+  border-color: rgba(var(--v-theme-primary), 0.5) !important;
+  box-shadow: 0 4px 14px -8px rgba(14, 26, 46, 0.25) !important;
+}
+.v-card--link > .v-card__overlay {
+  display: none;
+}
+
+/* ---- Botões ---- */
+.v-btn {
+  font-weight: 500;
+}
+
+/* ---- Campos ---- */
+.v-field--variant-outlined .v-field__outline {
+  --v-field-border-opacity: 0.2;
+}
+.v-field {
+  border-radius: 6px !important;
+}
+
+/* ---- Tabelas ---- */
+.v-table {
+  background: transparent !important;
+}
+.v-table > .v-table__wrapper > table > thead > tr > th {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: rgb(var(--v-theme-muted)) !important;
+  background: rgba(var(--v-theme-surface-variant), 0.45) !important;
+  border-bottom: var(--hairline) !important;
+  height: 40px !important;
+  white-space: nowrap;
+}
+.v-table > .v-table__wrapper > table > tbody > tr > td {
+  border-bottom: var(--hairline) !important;
+  height: 50px !important;
+}
+.v-table > .v-table__wrapper > table > tbody > tr > td:last-child {
+  white-space: nowrap;
+}
+.v-table > .v-table__wrapper > table > tbody > tr:last-child > td {
+  border-bottom: none !important;
+}
+.v-data-table__tr--clickable {
+  cursor: pointer;
+}
+
+/* ---- Chips ---- */
+.v-chip {
+  font-weight: 500;
+}
+.v-chip.v-chip--size-small {
+  --v-chip-height: 22px;
+  font-size: 0.75rem;
+}
+
+/* ---- Tabs ---- */
+.v-tab.v-btn {
+  font-weight: 500;
+  min-width: 0;
+}
+
+/* ---- Listas ---- */
+.v-list-item-title {
+  font-size: 0.9rem !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+}
+.v-list-item-subtitle {
+  font-size: 0.8rem !important;
+  opacity: 0.7 !important;
+}
+.v-list-item__prepend > .v-icon {
+  opacity: 0.6;
+}
+
+/* ---- Diálogos ---- */
+.v-dialog > .v-overlay__content > .v-card {
+  border-radius: 10px !important;
+  box-shadow: 0 20px 50px -20px rgba(10, 18, 32, 0.5) !important;
+}
+.v-dialog .v-card-title {
+  font-size: 1.1rem !important;
+  padding-top: 18px !important;
+}
+
+/* ---- Menus e tooltips ---- */
+.v-menu > .v-overlay__content > .v-card,
+.v-menu > .v-overlay__content > .v-list {
+  border: var(--hairline);
+  box-shadow: 0 12px 32px -16px rgba(10, 18, 32, 0.35) !important;
+  border-radius: 8px !important;
+}
+.app-tooltip {
+  background: rgb(var(--v-theme-ink)) !important;
+  color: rgb(var(--v-theme-background)) !important;
+  font-size: 0.78rem !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+}
+
+.v-alert {
+  font-size: 0.9rem;
+}
+.v-progress-linear__background {
+  opacity: 0.14 !important;
+}
+
+/* ---- Timeline ---- */
+.v-timeline-divider__dot {
+  box-shadow: none !important;
+}
+.v-timeline-divider__dot--size-x-small,
+.v-timeline-divider__dot--size-x-small .v-timeline-divider__inner-dot {
+  height: 10px !important;
+  width: 10px !important;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--v-border-color), 0.2);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.v-theme--dark .bg-grey-lighten-4,
+.v-theme--dark .bg-grey-lighten-5,
+.v-theme--dark .bg-white {
+  background-color: rgb(var(--v-theme-surface-variant)) !important;
+  color: rgb(var(--v-theme-on-surface)) !important;
+}

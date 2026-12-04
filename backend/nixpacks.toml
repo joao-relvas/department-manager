@@ -1,0 +1,5 @@
+[phases.build]
+cmds = ["./mvnw clean package -DskipTests"]
+
+[phases.start]
+cmd = "java -Dserver.port=$PORT -Dspring.profiles.active=production -jar target/*.jar"
