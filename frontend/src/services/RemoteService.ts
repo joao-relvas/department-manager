@@ -8,11 +8,14 @@ import type CourseDto from '@/models/CourseDto'
 import type UCDto from '@/models/UCDto'
 import type SubmissionDto from '@/models/SubmissionDto'
 import router from '@/router'
+import { demoAdapter, isDemo } from '@/demo/server'
 
 const httpClient = axios.create()
 httpClient.defaults.timeout = 50000
 httpClient.defaults.baseURL = import.meta.env.VITE_ROOT_API
 httpClient.defaults.headers.post['Content-Type'] = 'application/json'
+// Demonstração estática: os pedidos são respondidos por um backend simulado no browser.
+if (isDemo) httpClient.defaults.adapter = demoAdapter
 
 /** Pedidos cujo 404 é esperado (ex.: correção ainda não existe) e não deve mostrar erro. */
 const QUIET_404 = [/\/correction$/]

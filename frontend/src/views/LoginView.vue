@@ -44,9 +44,12 @@
       </v-card>
 
       <div v-if="showDemo" class="demo">
-        <div class="demo__title">Contas de teste <span class="text-medium-emphasis">(password: <code>password123</code>)</span></div>
+        <div class="demo__title">
+          <template v-if="isDemo">Demonstração: os dados são simulados no browser e voltam ao início num separador novo.<br></template>
+          Contas de teste <span class="text-medium-emphasis">(password: <code>password123</code>; admin: <code>admin</code>)</span>
+        </div>
         <div class="demo__row">
-          <button v-for="d in demo" :key="d.id" type="button" class="demo__item" @click="fillDemo(d.id)">
+          <button v-for="d in demo" :key="d.id" type="button" class="demo__item" @click="fillDemo(d.id, d.pw)">
             {{ d.label }} <code>{{ d.id }}</code>
           </button>
         </div>
@@ -74,17 +77,19 @@ const password = ref('')
 const showPassword = ref(false)
 const loading = ref(false)
 const error = ref('')
-const showDemo = import.meta.env.VITE_SHOW_DEMO_CREDENTIALS === 'true'
+const isDemo = import.meta.env.VITE_DEMO === 'true'
+const showDemo = isDemo || import.meta.env.VITE_SHOW_DEMO_CREDENTIALS === 'true'
 
 
 const demo = [
   { label: 'Aluno', id: 'u100001' },
   { label: 'Regente', id: 'u200001' },
-  { label: 'Assistente', id: 'u300001' }
+  { label: 'Assistente', id: 'u300001' },
+  { label: 'Admin', id: 'admin', pw: 'admin' }
 ]
-function fillDemo(id: string) {
+function fillDemo(id: string, pw = 'password123') {
   username.value = id
-  password.value = 'password123'
+  password.value = pw
 }
 
 

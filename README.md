@@ -1,5 +1,7 @@
 # AMS - Sistema de Gestão Acadêmica
 
+**Demo online:** https://joao-relvas.github.io/department-manager/ — versão de demonstração que corre só no browser (API simulada em `frontend/src/demo`, dados de exemplo que voltam ao início num separador novo). Contas: aluno `u100001`, regente `u200001`, assistente `u300001` (password `password123`) e administrador `admin` / `admin`.
+
 Sistema de gestão académica para um departamento: unidades curriculares, avaliações, grupos, submissões, revisões de notas, notificações e mensagens internas, com login e permissões por papel (administrador, professor regente, professor assistente e aluno).
 
 Para facilitar o teste do site, pode fazer login como **Administrador** utilizando:

@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly VITE_ROOT_API: string
+  readonly VITE_DEMO?: string
   // more env variables...
 }
 

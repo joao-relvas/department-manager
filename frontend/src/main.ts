@@ -14,6 +14,11 @@ import App from './App.vue'
 import router from './router'
 import vuetify from './plugins/vuetify'
 import { legacyAlert } from './services/notify'
+import axios from 'axios'
+import { demoAdapter, isDemo } from './demo/server'
+
+// Demonstração estática: o login (que usa o axios global) também vai para o backend simulado.
+if (isDemo) axios.defaults.adapter = demoAdapter
 
 const app = createApp(App)
 
