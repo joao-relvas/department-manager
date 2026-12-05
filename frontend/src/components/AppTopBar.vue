@@ -107,7 +107,8 @@ function logout() {
 <style scoped>
 .topbar {
   border-bottom: var(--hairline) !important;
-  background: rgb(var(--v-theme-surface)) !important;
+  background: rgba(var(--v-theme-surface), 0.72) !important;
+  backdrop-filter: saturate(1.6) blur(14px);
 }
 .search-btn {
   display: flex;
@@ -116,15 +117,17 @@ function logout() {
   width: min(380px, 42vw);
   height: 36px;
   padding: 0 10px;
-  border-radius: 6px;
+  border-radius: 999px;
   border: var(--hairline);
-  background: rgb(var(--v-theme-surface));
+  background: rgba(var(--v-theme-surface-variant), 0.6);
   color: rgb(var(--v-theme-muted));
+  padding: 0 14px;
   font-size: 0.875rem;
   transition: border-color 0.15s ease;
 }
 .search-btn:hover {
   border-color: rgba(var(--v-theme-primary), 0.5);
+  background: rgb(var(--v-theme-surface));
 }
 .search-btn__text {
   flex: 1;
@@ -157,8 +160,9 @@ function logout() {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  background: rgb(var(--v-theme-primary));
+  background: linear-gradient(135deg, rgb(var(--v-theme-accent)), #2D3FE0);
   color: #fff;
+  box-shadow: 0 0 0 2px rgb(var(--v-theme-surface)), 0 0 0 3px rgba(var(--v-theme-primary), 0.25);
 }
 .user-name {
   font-size: 0.84rem;

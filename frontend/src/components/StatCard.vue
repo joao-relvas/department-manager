@@ -40,14 +40,15 @@ withDefaults(
 .stat-card__icon {
   width: 30px;
   height: 30px;
-  border-radius: 6px;
+  border-radius: 9px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 .stat-card__value {
-  font-size: 1.85rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.1;
   margin-top: 6px;

@@ -26,10 +26,11 @@ defineProps<{ title: string; subtitle?: string; icon?: string; eyebrow?: string 
   min-width: 0;
 }
 .page-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 .page-subtitle {

@@ -4,7 +4,10 @@ import { createVuetify } from 'vuetify'
 import { aliases, mdi } from 'vuetify/iconsets/mdi'
 import { pt } from 'vuetify/locale'
 
-/* Paleta em tons de azul: cobalto como cor principal, azul-petróleo como acento. */
+/*
+ * Paleta "ultramarino": um azul-pigmento vivo como cor principal, cerúleo como acento
+ * e fundos gelo com uma ponta de violeta. A barra lateral usa um índigo profundo.
+ */
 export default createVuetify({
   locale: { locale: 'pt', messages: { pt } },
   icons: { defaultSet: 'mdi', aliases, sets: { mdi } },
@@ -14,50 +17,52 @@ export default createVuetify({
       light: {
         dark: false,
         colors: {
-          primary: '#1F55C9',
-          secondary: '#4B5D7A',
-          accent: '#0F7C9A',
-          error: '#C23A2B',
-          info: '#2F6FB2',
-          success: '#1E7F52',
-          warning: '#B86E00',
-          background: '#F2F5F9',
+          primary: '#2D3FE0',
+          secondary: '#4A5689',
+          accent: '#0891C9',
+          error: '#C8323F',
+          info: '#1F74D1',
+          success: '#0F8A68',
+          warning: '#B46A00',
+          background: '#EFF2FC',
           surface: '#FFFFFF',
-          'surface-variant': '#E8EDF4',
-          'on-surface-variant': '#2B3A52',
-          contrast: '#0E1A2E',
-          muted: '#63728A',
-          ink: '#0E1A2E',
-          navy: '#0E1A2E'
+          'surface-variant': '#E4E9FA',
+          'on-surface-variant': '#1F2A66',
+          contrast: '#0B1140',
+          muted: '#5A6491',
+          ink: '#0B1140',
+          navy: '#121A78',
+          sky: '#7FD3F7'
         },
-        variables: { 'border-color': '#0E1A2E', 'border-opacity': 0.11, 'hover-opacity': 0.04 }
+        variables: { 'border-color': '#1A237E', 'border-opacity': 0.1, 'hover-opacity': 0.04 }
       },
       dark: {
         dark: true,
         colors: {
-          primary: '#6E9BFF',
-          secondary: '#9AA8BF',
-          accent: '#4CC0DE',
-          error: '#F07A6B',
-          info: '#7FB0E8',
-          success: '#5BC796',
-          warning: '#F0AE4C',
-          background: '#0A1220',
-          surface: '#111B2D',
-          'surface-variant': '#1A2639',
-          'on-surface-variant': '#CBD5E4',
-          contrast: '#EEF3FA',
-          muted: '#8B9AB2',
-          ink: '#EEF3FA',
-          navy: '#070D18'
+          primary: '#8394FF',
+          secondary: '#A3ADD6',
+          accent: '#4CCBF5',
+          error: '#FF8088',
+          info: '#7DB4F5',
+          success: '#4FD1A5',
+          warning: '#F5B451',
+          background: '#070A22',
+          surface: '#0E1334',
+          'surface-variant': '#182050',
+          'on-surface-variant': '#CDD4F5',
+          contrast: '#EEF1FF',
+          muted: '#8F98C6',
+          ink: '#EEF1FF',
+          navy: '#0A0F47',
+          sky: '#7FD3F7'
         },
-        variables: { 'border-color': '#DCE5F2', 'border-opacity': 0.1, 'hover-opacity': 0.06 }
+        variables: { 'border-color': '#C9D2FF', 'border-opacity': 0.1, 'hover-opacity': 0.06 }
       }
     }
   },
   defaults: {
     global: { ripple: false },
-    VCard: { rounded: 'md', elevation: 0, border: true },
+    VCard: { rounded: 'lg', elevation: 0, border: true },
     VBtn: { rounded: 'md', class: 'text-none', style: 'letter-spacing: 0', elevation: 0 },
     VTextField: { variant: 'outlined', density: 'comfortable', color: 'primary' },
     VTextarea: { variant: 'outlined', density: 'comfortable', color: 'primary' },
@@ -67,7 +72,7 @@ export default createVuetify({
     VCombobox: { variant: 'outlined', density: 'comfortable', color: 'primary' },
     VDataTable: { hover: true },
     VChip: { rounded: 'sm', variant: 'tonal' },
-    VDialog: { scrim: 'rgba(10,18,32,0.5)' },
+    VDialog: { scrim: 'rgba(8,12,48,0.55)' },
     VCardTitle: { class: 'card-title' },
     VAlert: { variant: 'tonal', rounded: 'lg' },
     VTabs: { color: 'primary', sliderColor: 'primary' },

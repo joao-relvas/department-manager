@@ -148,7 +148,15 @@ const isRegente = computed(() => uc.value?.profRegente?.id === userStore.user?.i
 const isStaff = computed(() => isRegente.value || (uc.value?.profAssist ?? []).some((a: any) => a.id === userStore.user?.id))
 const canManage = computed(() => isRegente.value)
 const enrollments = computed(() => uc.value?.students ?? [])
-const rows = computed(() =>
+interface StudentRow {
+  enrollmentId: number
+  id: number
+  name: string
+  username: string
+  email: string
+  average: number | null
+}
+const rows = computed<StudentRow[]>(() =>
   enrollments.value.map((e: any) => ({ enrollmentId: e.id, id: e.person.id, name: e.person.name, username: e.person.username, email: e.person.email, average: averages.value[e.person.id] ?? null }))
 )
 const headers = computed(() => [

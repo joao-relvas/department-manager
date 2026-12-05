@@ -41,6 +41,7 @@
 <script setup lang="ts">
 import { ref, watch, onMounted } from 'vue'
 import type PersonDto from '../../models/PersonDto'
+import type CourseDto from '../../models/CourseDto'
 import RemoteService from '../../services/RemoteService'
 
 const props = defineProps<{ openDialog: boolean, editMode: boolean, person: PersonDto | null }>()
@@ -51,7 +52,7 @@ const internalDialog = ref(false)
 const formPerson = ref<PersonDto>({
   name: '', username: '', type: '', curso: null, email: '', password: '', UCs: [], ucsRegente: [], ucsAssist: []
 })
-const courses = ref([])
+const courses = ref<CourseDto[]>([])
 
 onMounted(async () => {
   courses.value = await RemoteService.getCourses()
@@ -81,7 +82,7 @@ const appearanceStore = useAppearanceStore()
 const savePerson = async () => {
   try {
     formPerson.value.type = typeMappings[formPerson.value.type as keyof typeof typeMappings] || formPerson.value.type
-    if (props.editMode && props.person) {
+    if (props.editMode && props.person?.id != null) {
       await RemoteService.updatePerson(props.person.id, formPerson.value)
     } else {
       await RemoteService.createPerson(formPerson.value)
@@ -95,7 +96,7 @@ const savePerson = async () => {
     } else if (error?.message) {
       msg = error.message
     }
-    appearanceStore.pushError(msg)
+    appearanceStore.notify(msg, 'error')
   }
 }
 

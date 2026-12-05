@@ -159,7 +159,7 @@ function closeDeleteDialog() {
   deleteDialog.value = false
 }
 async function confirmDeleteUC() {
-  if (ucToDelete.value) {
+  if (ucToDelete.value?.id != null) {
     await RemoteService.deleteUC(ucToDelete.value.id)
     getUCs()
     closeDeleteDialog()

@@ -111,7 +111,7 @@ function onCourseSaved() {
 }
 
 const deleteCourse = async (course: CourseDto) => {
-  if (confirm(`Tem certeza que deseja excluir o curso "${course.name}"?`)) {
+  if (course.id != null && confirm(`Tem certeza que deseja excluir o curso "${course.name}"?`)) {
     await RemoteService.deleteCourse(course.id)
     getCourses()
   }
@@ -120,7 +120,7 @@ const deleteCourse = async (course: CourseDto) => {
 const deleteDialog = ref(false)
 const courseToDelete = ref<CourseDto | null>(null)
 
-function openDeleteDialog(course) {
+function openDeleteDialog(course: CourseDto) {
   courseToDelete.value = course
   deleteDialog.value = true
 }
@@ -128,7 +128,7 @@ function closeDeleteDialog() {
   deleteDialog.value = false
 }
 async function confirmDeleteCourse() {
-  if (courseToDelete.value) {
+  if (courseToDelete.value?.id != null) {
     await RemoteService.deleteCourse(courseToDelete.value.id)
     getCourses()
     closeDeleteDialog()

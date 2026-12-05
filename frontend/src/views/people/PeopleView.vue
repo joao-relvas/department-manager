@@ -165,7 +165,7 @@ function closeDeleteDialog() {
   deleteDialog.value = false
 }
 async function confirmDeletePerson() {
-  if (personToDelete.value) {
+  if (personToDelete.value?.id != null) {
     await RemoteService.deletePerson(personToDelete.value.id)
     getPeople()
     closeDeleteDialog()

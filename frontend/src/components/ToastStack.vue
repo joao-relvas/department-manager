@@ -37,7 +37,7 @@ const appearance = useAppearanceStore()
 .toast {
   font-size: 0.875rem;
   border: var(--hairline);
-  box-shadow: 0 18px 40px -22px rgba(20, 20, 16, 0.45) !important;
+  box-shadow: 0 18px 40px -22px rgba(12, 18, 90, 0.45) !important;
 }
 .toast :deep(.v-alert__prepend .v-icon) {
   font-size: 20px;

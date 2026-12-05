@@ -79,7 +79,15 @@ watch(
 <style scoped>
 .app-drawer {
   border-right: none !important;
-  background: rgb(var(--v-theme-navy)) !important;
+  background:
+    radial-gradient(240px 240px at 110% 105%, rgba(127, 211, 247, 0.22), transparent 70%),
+    radial-gradient(260px 200px at -20% -10%, rgba(91, 110, 255, 0.45), transparent 70%),
+    linear-gradient(180deg, #1A25A6 0%, rgb(var(--v-theme-navy)) 55%, #0A0F4F 100%) !important;
+}
+.v-theme--dark .app-drawer {
+  background:
+    radial-gradient(240px 240px at 110% 105%, rgba(127, 211, 247, 0.12), transparent 70%),
+    linear-gradient(180deg, #111974 0%, rgb(var(--v-theme-navy)) 60%, #050826 100%) !important;
 }
 .brand {
   display: flex;
@@ -94,35 +102,39 @@ watch(
   justify-content: center;
 }
 .brand-title {
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   line-height: 1.15;
   color: #fff;
 }
 .brand-sub {
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(214, 222, 255, 0.6);
   margin-top: 1px;
 }
 .nav {
   padding: 0 10px;
 }
 .nav-header {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(167, 184, 255, 0.55);
   padding: 16px 10px 6px;
 }
 .nav-sep {
   height: 1px;
   margin: 10px 8px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(167, 184, 255, 0.15);
 }
 .nav-item {
   min-height: 36px !important;
   margin-bottom: 1px;
-  color: rgba(255, 255, 255, 0.72) !important;
-  border-radius: 6px !important;
+  color: rgba(222, 228, 255, 0.74) !important;
+  border-radius: 10px !important;
 }
 .nav-item :deep(.v-list-item__prepend > .v-icon) {
   opacity: 0.75;
@@ -140,15 +152,15 @@ watch(
 }
 .nav-item--active {
   color: #fff !important;
-  background: rgba(110, 155, 255, 0.16);
-  box-shadow: inset 3px 0 0 rgb(110, 155, 255);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 .nav-item--active :deep(.v-list-item__overlay) {
   opacity: 0 !important;
 }
 .nav-item--active :deep(.v-list-item__prepend > .v-icon) {
   opacity: 1;
-  color: rgb(140, 175, 255);
+  color: rgb(var(--v-theme-sky));
 }
 .drawer-foot {
   padding: 10px;
@@ -161,14 +173,14 @@ watch(
   padding: 8px 10px;
   border-radius: 6px;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(214, 222, 255, 0.55);
   justify-content: flex-start;
 }
 .v-navigation-drawer--rail .collapse-btn {
   justify-content: center;
 }
 .collapse-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.08);
   color: #fff;
 }
 </style>
